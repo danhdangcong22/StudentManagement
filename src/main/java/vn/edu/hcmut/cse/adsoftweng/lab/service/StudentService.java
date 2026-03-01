@@ -1,22 +1,38 @@
 package vn.edu.hcmut.cse.adsoftweng.lab.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import java.util.List;
 import vn.edu.hcmut.cse.adsoftweng.lab.entity.Student;
 import vn.edu.hcmut.cse.adsoftweng.lab.repository.StudentRepository;
+
+import java.util.List;
+import java.util.Optional;
 
 @Service
 public class StudentService {
 
-    @Autowired
-    private StudentRepository repository;
+    private final StudentRepository repo;
 
-    public List<Student> getAll() {
-        return repository.findAll();
+    public StudentService(StudentRepository repo) {
+        this.repo = repo;
     }
 
-    public Student getById(String id) {
-        return repository.findById(id).orElse(null);
+    public List<Student> getAllStudents() {
+        return repo.findAll();
+    }
+
+    public Student getStudentById(Integer id) {
+        return repo.findById(id).orElse(null);
+    }
+
+    public Student save(Student s) {
+        return repo.save(s);
+    }
+
+    public void delete(Integer id) {
+        repo.deleteById(id);
+    }
+
+    public List<Student> searchByName(String name) {
+        return repo.findByNameContaining(name);
     }
 }
